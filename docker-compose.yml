@@ -22,6 +22,20 @@ services:
     networks:
       - "lucent-network"
 
+  traefik:
+    image: traefik:v2.5
+    container_name: "lucent-traefik"
+    volumes:
+      - "./.docker/lucent/traefik.yml:/etc/lucent/traefik/traefik.yml"
+      - "./.docker/lucent/traefik/dynamic/:/etc/lucent/traefik/dynamic"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    ports:
+      - "443:443"
+      - "80:80"
+      - "8080:8080"
+    networks:
+      - lucent-network
+
 networks:
   lucent-network:
     driver: "bridge"
