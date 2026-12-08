@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: "lucent-postgres"
+    environment:
+      POSTGRES_DB: lucent
+      POSTGRES_USER: lucent
+      POSTGRES_PASSWORD: amukds4wi9001583845717ad2
+    volumes:
+      - ./.docker/postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - "lucent-network"
+
+  redis:
+    image: redis:latest
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./.docker/redis_data:/data
+    networks:
+      - "lucent-network"
+
+networks:
+  lucent-network:
+    driver: "bridge"
